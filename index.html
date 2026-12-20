@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAR POCHTAR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:#050505;border-bottom:1px solid #bd984c}
+h1{color:#d8b45d;letter-spacing:3px}
+h2{color:#d8b45d}
+p{color:#ccc}
+main{padding:20px;max-width:600px;margin:auto}
+button{background:#d8b45d;color:#111;border:0;padding:14px;border-radius:8px;font-weight:bold;width:100%;margin-top:10px}
+.card{background:#202020;padding:17px;border-radius:12px;margin:12px 0}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;background:#303030;color:white;border:1px solid #555;border-radius:7px}
+label{display:block;margin-top:12px}
+a{color:#d8b45d}
+</style>
+</head>
+<body>
+<header>
+<h1>⭐ STAR POCHTAR</h1>
+<p>Votre image, notre créativité.</p>
+</header>
+<main>
+<h2>Bienvenue chez nous</h2>
+<p>Découvrez nos produits personnalisés et donnez vie à votre identité visuelle.</p>
+
+<h2>Nos produits</h2>
+<div class="card">📦 Doypacks plats et Calibag</div>
+<div class="card">✨ Stickers personnalisés</div>
+<div class="card">💳 Cartes de visite et fidélité</div>
+<div class="card">🖼️ Tableaux sur toile personnalisés</div>
+
+<h2>Demander un devis</h2>
+<form id="order">
+<label>Votre nom</label>
+<input id="name" required placeholder="Nom ou entreprise">
+
+<label>Votre produit</label>
+<select id="product">
+<option>Doypack plat</option>
+<option>Doypack Calibag</option>
+<option>Stickers</option>
+<option>Cartes de visite</option>
+<option>Cartes de fidélité</option>
+<option>Tableau sur toile</option>
+</select>
+
+<label>Quantité souhaitée</label>
+<input id="quantity" required type="number" min="1" placeholder="Ex : 100">
+
+<label>Votre personnalisation</label>
+<textarea id="details" placeholder="Décrivez votre projet..."></textarea>
+
+<button type="submit">ENVOYER MA DEMANDE</button>
+</form>
+<p id="message"></p>
+</main>
+<script>
+document.getElementById("order").addEventListener("submit",function(e){
+e.preventDefault();
+const msg="Bonjour STAR POCHTAR ! Je souhaite un devis.%0A"+
+"Nom : "+encodeURIComponent(document.getElementById("name").value)+
+"%0AProduit : "+encodeURIComponent(document.getElementById("product").value)+
+"%0AQuantité : "+encodeURIComponent(document.getElementById("quantity").value)+
+"%0APersonnalisation : "+encodeURIComponent(document.getElementById("details").value);
+window.location.href="https://t.me/share/url?url=&text="+msg;
+});
+</script>
+</body>
+</html>
